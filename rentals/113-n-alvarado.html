@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Renovated 1 bed / 1 bath garden home for rent in Meiners Oaks, Ojai. $2,750/month. Private fenced yard, washer and dryer, mini-split A/C, walk to restaurants and trails.">
-<meta property="og:title" content="For rent: garden home in Meiners Oaks, Ojai - $2,750/mo">
+<meta name="description" content="Renovated 1 bed / 1 bath garden home for rent in Meiners Oaks, Ojai. $2,720/month. Private fenced yard, washer and dryer, mini-split A/C, walk to restaurants and trails.">
+<meta property="og:title" content="For rent: garden home in Meiners Oaks, Ojai - $2,720/mo">
 <meta property="og:description" content="Renovated 1 bed / 1 bath with private fenced backyard, one minute from cafes, pizza and the gym.">
 <meta property="og:image" content="https://hassgroup.com/rentals/img/garden-patio.jpg">
 <meta property="og:url" content="https://hassgroup.com/rentals/113-n-alvarado.html">
@@ -69,6 +69,10 @@ dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums}
 .gallery button:hover img{transform:scale(1.03)}
 .gallery .w3{grid-column:span 3}.gallery .w2{grid-column:span 2}
 @media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery .w3,.gallery .w2{grid-column:span 1}.gallery .w3:first-child{grid-column:span 2}}
+
+.tour{position:relative;margin:8px 0 48px;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9;min-height:340px;max-width:100%}
+.tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:640px){.tour{aspect-ratio:auto;height:440px}}
 
 .walk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 6px}
 .walk div{border-top:3px solid var(--leaf);padding-top:8px}
@@ -136,7 +140,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 
   <aside class="card" aria-label="Rent and contact">
-    <p class="price">$2,750 <small>/ month</small></p>
+    <p class="price">$2,720 <small>/ month</small></p>
     <dl>
       <dt>Lease</dt><dd>12 months</dd>
       <dt>Available</dt><dd>Now</dd>
@@ -148,9 +152,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div>Call or text Andy</div>
     <div class="phone" id="phone">(805) 888-0133</div>
     <button class="btn" id="copy" type="button">Copy phone number</button>
+    <a class="btn alt" href="#tour">Take the 3D tour</a>
     <a class="btn alt" href="https://www.zillow.com/homes/113-N-Alvarado-St-Ojai,-CA-93023_rb/" target="_blank" rel="noopener">See it on Zillow</a>
     <p class="note">Income, credit, background and references required. Renter's insurance required. Showings by appointment.</p>
   </aside>
+</div>
+
+<div class="wrap" id="tour">
+  <h2>Walk through in 3D</h2>
+  <p>Tap any blue dot on the floor plan to step into that room. <a href="https://kuula.co/share/collection/7dgjm?logo=-1&amp;card=1&amp;info=1&amp;fs=1&amp;vr=1&amp;zoom=1&amp;initload=0&amp;theme=000000ff&amp;thumbs=" target="_blank" rel="noopener">Open the 3D tour full screen</a></p>
+  <div class="tour"><iframe src="https://kuula.co/share/collection/7dgjm?logo=-1&amp;card=1&amp;info=1&amp;fs=1&amp;vr=1&amp;zoom=1&amp;initload=0&amp;theme=000000ff&amp;thumbs=" title="3D walk-through tour of the garden home at 113 N Alvarado St, Ojai" loading="lazy" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen></iframe></div>
 </div>
 
 <div class="wrap">
