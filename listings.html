@@ -1,481 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Property Listings &amp; Markets | HASS GROUP USA</title>
-<meta name="description" content="Browse HASS GROUP USA's active markets across Ventura, Santa Barbara, Montecito, Malibu, Calabasas, Thousand Oaks, Ojai, Baja Mexico, and Italy — and request off-market access.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy:#1B1D5C;
-    --teal:#3D46E3;
-    --teal-light:#E4002B;
-    --cream:#F4F5FC;
-    --ink:#14163A;
-    --rust:#E4002B;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Jost',sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;}
-  h1,h2,h3{font-family:'Jost',sans-serif;color:var(--navy);}
-  img{max-width:100%;display:block;}
-  a{color:inherit;text-decoration:none;}
-  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
-  .btn{display:inline-block;background:var(--teal-light);color:#fff;padding:14px 30px;border-radius:30px;font-weight:500;letter-spacing:.02em;transition:background .2s;border:none;cursor:pointer;font-family:inherit;font-size:.95rem;}
-  .btn:hover{background:var(--teal);}
-  .btn.rust{background:var(--rust);}
-  .btn.rust:hover{background:#B80022;}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listings | HASS GROUP</title>
+<meta name="description" content="Homes offered by HASS GROUP in Ventura County, plus a live search of every home on the MLS. Andy Hass, REALTOR, DRE# 01894430.">
+<link rel="canonical" href="https://hassgroup.com/listings.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HASS GROUP">
+<meta property="og:title" content="Listings | HASS GROUP">
+<meta property="og:description" content="Homes offered by HASS GROUP in Ventura County, plus a live search of every home on the MLS. Andy Hass, REALTOR, DRE# 01894430.">
+<meta property="og:url" content="https://hassgroup.com/listings.html">
+<meta property="og:image" content="https://hassgroup.com/img/share.jpg">
+<meta name="theme-color" content="#172A72">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(27,29,92,.08);}
-  header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
-  .logo{font-family:'Jost',sans-serif;font-weight:800;font-size:1.4rem;color:var(--navy);letter-spacing:.02em;}
-  .logo span{color:var(--rust);}
-  nav ul{list-style:none;display:none;gap:22px;font-size:.88rem;}
-  nav a:hover{color:var(--teal);}
-  nav a.active{color:var(--rust);}
-  .nav-cta{display:none;}
-  @media(min-width:960px){nav ul{display:flex;}.nav-cta{display:inline-block;}}
-
-  .page-hero{position:relative;min-height:40vh;display:flex;align-items:center;background:linear-gradient(180deg,rgba(27,29,92,.6),rgba(27,29,92,.88)),url('img/image1.jpg') center/cover no-repeat;color:#fff;padding:70px 0;}
-  .page-hero h1{color:#fff;font-size:clamp(1.9rem,4.5vw,3.2rem);max-width:760px;margin-bottom:16px;}
-  .page-hero p{max-width:640px;opacity:.92;font-size:1.05rem;}
-
-  .eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;color:var(--rust);font-weight:600;margin-bottom:10px;}
-  .section-head{text-align:center;max-width:760px;margin:0 auto 20px;}
-  .section-head p{color:#474A6B;max-width:640px;margin:14px auto 0;}
-
-  .notice{background:#fff;border-left:4px solid var(--teal-light);border-radius:0 10px 10px 0;padding:22px 26px;max-width:860px;margin:0 auto 0;box-shadow:0 10px 30px rgba(27,29,92,.05);}
-  .notice p{color:#474A6B;font-size:.92rem;}
-  .notice strong{color:var(--navy);}
-
-  .featured{padding:70px 0 0;}
-  .feat-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(27,29,92,.1);display:grid;grid-template-columns:1.1fr 1fr;}
-  .feat-gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;min-height:340px;}
-  .feat-gallery img{width:100%;height:100%;object-fit:cover;}
-  .feat-gallery a:first-child{grid-row:1/3;}
-  .feat-body{padding:38px 40px;display:flex;flex-direction:column;justify-content:center;}
-  .feat-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-  .feat-tag{background:var(--rust);color:#fff;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:20px;font-weight:600;}
-  .feat-body h3{font-size:1.6rem;margin-bottom:4px;}
-  .feat-loc{color:#7C7F9C;font-size:.88rem;margin-bottom:18px;}
-  .feat-specs{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:18px;}
-  .feat-specs div{font-size:.84rem;color:#474A6B;}
-  .feat-specs strong{display:block;color:var(--navy);font-family:'Jost',sans-serif;font-size:1.05rem;}
-  .feat-body p.desc{color:#52557A;font-size:.92rem;margin-bottom:22px;}
-  .feat-actions{display:flex;gap:12px;flex-wrap:wrap;}
-  .feat-listed-by{margin-top:18px;font-size:.78rem;color:#8A8DA8;}
-  @media(max-width:860px){.feat-card{grid-template-columns:1fr;}.feat-gallery{min-height:260px;}}
-
-  .floor-section{margin-top:40px;}
-  .floor-label{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
-  .floor-label .num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Jost',sans-serif;font-weight:700;font-size:.9rem;flex-shrink:0;}
-  .floor-label h4{font-size:1.2rem;margin:0;}
-  .floor-label .floor-note{color:#8A8DA8;font-size:.82rem;margin-left:auto;}
-  .floorplan-block{margin-top:40px;text-align:center;}
-  .floorplan-block img{border-radius:16px;box-shadow:0 10px 30px rgba(27,29,92,.08);margin:18px auto 0;max-width:100%;}
-  .floorplan-note{color:#8A8DA8;font-size:.78rem;margin-top:10px;}
-
-  .browse{padding:80px 0 100px;}
-  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:40px 0 46px;}
-  .filter-btn{background:#fff;border:1px solid rgba(27,29,92,.12);color:var(--navy);padding:9px 18px;border-radius:30px;font-family:inherit;font-size:.85rem;cursor:pointer;transition:.2s;}
-  .filter-btn:hover{border-color:var(--teal-light);}
-  .filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
-
-  .listing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;}
-  .listing-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(27,29,92,.07);transition:opacity .25s,transform .25s;}
-  .listing-card.hide{display:none;}
-  .listing-card .thumb{height:200px;background-size:cover;background-position:center;position:relative;}
-  .listing-card .thumb.gradient-baja{background:linear-gradient(135deg,var(--teal),var(--navy));display:flex;align-items:flex-end;padding:20px;}
-  .listing-card .thumb.gradient-italy{background:linear-gradient(135deg,var(--rust),var(--navy));display:flex;align-items:flex-end;padding:20px;}
-  .listing-card .thumb .tag{background:rgba(255,255,255,.15);color:#fff;font-size:.75rem;padding:6px 12px;border-radius:20px;backdrop-filter:blur(4px);}
-  .listing-card .thumb-tag{position:absolute;top:14px;left:14px;background:rgba(27,29,92,.75);color:#fff;font-size:.72rem;padding:6px 12px;border-radius:20px;letter-spacing:.03em;}
-  .listing-body{padding:24px 24px 26px;}
-  .listing-body h3{font-size:1.15rem;margin-bottom:6px;}
-  .listing-stat{color:var(--rust);font-size:.82rem;font-weight:600;margin-bottom:12px;}
-  .listing-body p{color:#52557A;font-size:.9rem;margin-bottom:16px;}
-  .listing-body a.inquire{color:var(--teal);font-size:.86rem;font-weight:600;}
-  .listing-body a.inquire:hover{color:var(--navy);}
-
-  .access{background:var(--navy);padding:90px 0;text-align:center;color:#fff;}
-  .access .eyebrow{color:#FF8FA3;}
-  .access h2{color:#fff;font-size:clamp(1.7rem,3.5vw,2.4rem);max-width:720px;margin:0 auto 18px;}
-  .access p{max-width:620px;margin:0 auto 10px;color:#D3D6F2;}
-  .access .btn{margin-top:22px;}
-
-  .alerts{padding:100px 0;text-align:center;}
-  .alert-form{max-width:640px;margin:46px auto 0;background:#fff;border-radius:16px;padding:36px;box-shadow:0 10px 30px rgba(27,29,92,.06);text-align:left;}
-  .alert-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
-  .alert-form label{display:block;font-size:.8rem;color:var(--navy);font-weight:600;margin-bottom:6px;}
-  .alert-form input,.alert-form select{width:100%;padding:12px 14px;border:1px solid rgba(27,29,92,.15);border-radius:8px;font-family:inherit;font-size:.9rem;background:var(--cream);}
-  .alert-form .full{grid-column:1/-1;}
-  .alert-form .btn{width:100%;margin-top:6px;}
-  .alert-note{font-size:.78rem;color:#7C7F9C;margin-top:14px;text-align:center;}
-  @media(max-width:600px){.alert-row{grid-template-columns:1fr;}}
-
-  footer{background:var(--navy);color:#D8DBF5;padding-top:60px;}
-  .foot-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:50px;}
-  .foot-action{background:rgba(255,255,255,.06);border-radius:14px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;font-family:'Jost',sans-serif;font-weight:600;color:#fff;}
-  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.3fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1);}
-  .foot-grid h4{color:#fff;font-size:.95rem;margin-bottom:16px;letter-spacing:.03em;}
-  .foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:.88rem;}
-  .foot-logo{font-family:'Jost',sans-serif;font-weight:800;color:#fff;font-size:1.3rem;margin-bottom:6px;}
-  .foot-dre{font-size:.78rem;color:#9A9FD0;margin-bottom:18px;}
-  .foot-grid p{font-size:.85rem;color:#B3B7E0;}
-  @media(max-width:880px){.foot-grid{grid-template-columns:1fr 1fr;}}
-  .bottom-bar{display:flex;justify-content:space-between;padding:22px 0;font-size:.8rem;color:#9A9FD0;flex-wrap:wrap;gap:10px;}
-  .container.notice-wrap{margin-top:-28px;position:relative;z-index:2;}
-  /* Brand 2026-12-30: bold modern sans-serif, colorful */
-  h1,h2{font-weight:800;letter-spacing:-.02em;}
-  h3{font-weight:700;letter-spacing:-.01em;}
-  .btn{font-weight:700;}
-</style>
 </head>
 <body>
-
-<header>
-  <div class="container">
-    <a href="index.html" class="logo">HASS<span>GROUP</span> USA</a>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="listings.html" class="active">Listings</a></li>
-        <li><a href="search.html">AIQ Search</a></li>
-        <li><a href="international.html">International</a></li>
-        <li><a href="ai.html">AI</a></li>
-        <li><a href="index.html#markets">Markets</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a href="#contact" class="btn nav-cta">Partner with HASS</a>
-  </div>
-</header>
-
-<section class="page-hero">
-  <div class="container">
-    <div class="eyebrow" style="color:#FF8FA3">Property Listings</div>
-    <h1>Explore where HASS GROUP is active right now.</h1>
-    <p>Browse the markets we work in across Southern California, Baja Mexico, and Italy — then tell us what you're after and we'll hand-pick the opportunities that fit.</p>
-  </div>
-</section>
-
-<div class="container notice-wrap">
-  <div class="notice">
-    <p><strong>How this works:</strong> HASS GROUP curates listings and off-market opportunities directly for serious buyers and investors, rather than running a public search tool. The cards below reflect the real markets and current conditions we're tracking — reach out and we'll send you the specific properties available right now in the area you're interested in.</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="licbar">
+  <div class="wrap">
+    <span><b>Andy Hass</b>, REALTOR&reg; &middot; DRE# 01894430</span>
+    <a href="tel:+18058880133">(805) 888-0133</a>
   </div>
 </div>
-
-<section class="featured">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Featured Investment Property</div>
-      <h2>113 N Alvarado St, Ojai (Meiners Oaks)</h2>
-      <p>A HASS GROUP-owned, two-unit income property, offered directly.</p>
-    </div>
-
-    <div class="floor-section">
-      <div class="floor-label"><span class="num">2</span><h4>Upper Residence</h4><span class="floor-note">3 bed · 2 bath + primary suite</span></div>
-      <div class="feat-card">
-        <div class="feat-gallery">
-          <a href="img/VCV-Alvarado-06.jpg" target="_blank"><img src="img/VCV-Alvarado-06.jpg" alt="Living room and kitchen, upper residence at 113 N Alvarado St, Ojai"></a>
-          <a href="img/VCV-Alvarado-09.jpg" target="_blank"><img src="img/VCV-Alvarado-09.jpg" alt="Stone fireplace sitting nook, upper residence at 113 N Alvarado St, Ojai"></a>
-          <a href="img/VCV-Alvarado-20.jpg" target="_blank"><img src="img/VCV-Alvarado-20.jpg" alt="Private deck, upper residence at 113 N Alvarado St, Ojai"></a>
-        </div>
-        <div class="feat-body">
-          <div class="feat-eyebrow"><span class="feat-tag">Leased</span></div>
-          <h3>Main Residence — Vaulted Great Room &amp; Stone Fireplace</h3>
-          <div class="feat-loc">Ojai, CA · Ventura County</div>
-          <div class="feat-specs">
-            <div><strong>3 Bed / 2 Bath</strong>Plus primary suite</div>
-            <div><strong>Vaulted Ceilings</strong>Skylights throughout</div>
-            <div><strong>Stone Fireplace</strong>Great room centerpiece</div>
-            <div><strong>Private Deck</strong>Treetop views</div>
-          </div>
-          <p class="desc">The main residence spans the full second floor — an open kitchen and great room under vaulted, skylit ceilings, a stone fireplace with built-in window seat, hardwood floors throughout, a primary suite, two additional bedrooms, and a private deck.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="floor-section">
-      <div class="floor-label"><span class="num">1</span><h4>Lower Level</h4><span class="floor-note">1 bed · 1 bath, private entrance</span></div>
-      <div class="feat-card">
-        <div class="feat-gallery">
-          <a href="img/ADU-Alvarado-exterior.jpg" target="_blank"><img src="img/ADU-Alvarado-exterior.jpg" alt="Exterior of 113 N Alvarado St, Ojai"></a>
-          <a href="img/ADU-Alvarado-kitchen.jpg" target="_blank"><img src="img/ADU-Alvarado-kitchen.jpg" alt="Kitchen in the lower-level unit at 113 N Alvarado St, Ojai"></a>
-          <a href="img/ADU-Alvarado-living.jpg" target="_blank"><img src="img/ADU-Alvarado-living.jpg" alt="Living room in the lower-level unit at 113 N Alvarado St, Ojai"></a>
-        </div>
-        <div class="feat-body">
-          <div class="feat-eyebrow"><span class="feat-tag">For Rent Now</span></div>
-          <h3>Self-Contained 1BR Unit — Private Entrance &amp; Yard</h3>
-          <div class="feat-loc">Ojai, CA · Ventura County</div>
-          <div class="feat-specs">
-            <div><strong>1 Bed / 1 Bath</strong>Fully renovated</div>
-            <div><strong>Own Entrance</strong>Separate from upper unit</div>
-            <div><strong>In-Unit Laundry</strong>Stacked washer/dryer</div>
-            <div><strong>Private Yard</strong>French doors to patio</div>
-          </div>
-          <p class="desc">A fully renovated one-bedroom unit with its own entrance, white shaker kitchen with quartz counters and stainless appliances, in-unit stacked laundry, and French doors opening onto a private backyard patio. Now available for rent at $2,695/month.</p>
-          <div class="feat-actions" style="margin-top:14px;"><a href="rentals/113-n-alvarado.html" class="btn rust">See the rental: photos and 3D tour</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="floorplan-block">
-      <div class="eyebrow">Floor Plan</div>
-      <h3>Layout, Upper Residence &amp; Garage Level</h3>
-      <img src="img/Alvarado-floorplan.jpg" alt="Floor plan of 113 N Alvarado St, Ojai — upper residence and garage level" loading="lazy">
-      <div class="floorplan-note">Sizes and dimensions are approximate. <a href="rentals/113-n-alvarado.html#tour" style="text-decoration:underline">See the lower-level plan and 3D tour</a>.</div>
-    </div>
-
-    <div class="feat-actions" style="justify-content:center;margin-top:40px;">
-      <a href="mailto:hassgroupusa@gmail.com?subject=113%20N%20Alvarado%20St%20-%20Investment%20Inquiry" class="btn rust">Request Investment Details</a>
-      <a href="tel:18058880133" class="btn" style="background:transparent;border:1px solid rgba(27,29,92,.18);color:var(--navy);">Call (805) 888-0133</a>
-    </div>
-    <div class="feat-listed-by" style="text-align:center;margin-top:16px;">Offered by HASS GROUP USA, in affiliation with LPT Realty · DRE 01894430</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="HASS GROUP home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 633 118" aria-hidden="true" focusable="false"><polygon points="0.00,34.00 50.00,0.00 98.16,32.75 66.32,54.40 51.62,44.40 67.79,33.40 50.00,21.30 0.00,55.30" fill="#B22234"/><polygon points="0.00,79.50 33.68,56.60 48.38,66.60 32.21,77.60 50.00,89.70 100.00,55.70 100.00,98.00 0.00,98.00" fill="#172A72"/><path transform="translate(132.5,98)" d="M55.6 0V-64.1H64.7V0ZM9.6 0V-64.1H18.8V0ZM17.9 -28.6V-36.5H56.4V-28.6ZM111.4 0V-10.3L110.9 -12.2V-29.7Q110.9 -35.3 107.6 -38.3Q104.4 -41.4 97.9 -41.4Q93.6 -41.4 89.5 -40Q85.3 -38.6 82.5 -36.2L78.8 -42.8Q82.6 -45.8 87.9 -47.4Q93.1 -49 98.9 -49Q108.9 -49 114.3 -44.1Q119.7 -39.3 119.7 -29.3V0ZM95.4 0.5Q90 0.5 85.9 -1.3Q81.9 -3.1 79.7 -6.4Q77.5 -9.6 77.5 -13.7Q77.5 -17.7 79.3 -20.9Q81.2 -24.1 85.5 -26Q89.7 -27.9 97 -27.9H112.4V-21.6H97.3Q90.7 -21.6 88.5 -19.4Q86.2 -17.2 86.2 -14.1Q86.2 -10.5 89 -8.4Q91.8 -6.2 96.9 -6.2Q101.8 -6.2 105.5 -8.4Q109.2 -10.6 110.9 -14.8L112.6 -8.8Q110.9 -4.5 106.5 -2Q102.1 0.5 95.4 0.5ZM148.4 0.5Q142.4 0.5 136.9 -1.1Q131.5 -2.7 128.4 -5.1L132 -12.1Q135.2 -10 139.7 -8.5Q144.3 -7.1 149.1 -7.1Q155.2 -7.1 157.9 -8.8Q160.6 -10.5 160.6 -13.6Q160.6 -15.9 159 -17.2Q157.3 -18.5 154.6 -19.1Q151.9 -19.8 148.6 -20.3Q145.3 -20.8 142 -21.6Q138.7 -22.3 136 -23.8Q133.2 -25.2 131.6 -27.7Q129.9 -30.2 129.9 -34.4Q129.9 -38.8 132.4 -42.1Q134.9 -45.4 139.4 -47.2Q144 -49 150.2 -49Q154.9 -49 159.8 -47.8Q164.7 -46.7 167.9 -44.6L164.1 -37.6Q160.8 -39.8 157.2 -40.7Q153.7 -41.5 150.1 -41.5Q144.3 -41.5 141.5 -39.6Q138.6 -37.7 138.6 -34.8Q138.6 -32.3 140.3 -31Q142 -29.7 144.7 -28.9Q147.4 -28.2 150.7 -27.7Q154 -27.2 157.3 -26.4Q160.6 -25.6 163.3 -24.3Q166 -22.9 167.7 -20.4Q169.4 -17.9 169.4 -13.8Q169.4 -9.4 166.8 -6.2Q164.3 -3 159.6 -1.2Q154.9 0.5 148.4 0.5ZM192.8 0.5Q186.8 0.5 181.4 -1.1Q175.9 -2.7 172.8 -5.1L176.5 -12.1Q179.6 -10 184.2 -8.5Q188.7 -7.1 193.5 -7.1Q199.6 -7.1 202.3 -8.8Q205 -10.5 205 -13.6Q205 -15.9 203.4 -17.2Q201.7 -18.5 199 -19.1Q196.3 -19.8 193 -20.3Q189.7 -20.8 186.4 -21.6Q183.1 -22.3 180.4 -23.8Q177.6 -25.2 176 -27.7Q174.4 -30.2 174.4 -34.4Q174.4 -38.8 176.8 -42.1Q179.3 -45.4 183.8 -47.2Q188.4 -49 194.6 -49Q199.4 -49 204.3 -47.8Q209.1 -46.7 212.3 -44.6L208.5 -37.6Q205.2 -39.8 201.6 -40.7Q198.1 -41.5 194.5 -41.5Q188.7 -41.5 185.9 -39.6Q183.1 -37.7 183.1 -34.8Q183.1 -32.3 184.7 -31Q186.4 -29.7 189.1 -28.9Q191.8 -28.2 195.1 -27.7Q198.4 -27.2 201.7 -26.4Q205 -25.6 207.7 -24.3Q210.4 -22.9 212.1 -20.4Q213.8 -17.9 213.8 -13.8Q213.8 -9.4 211.3 -6.2Q208.7 -3 204 -1.2Q199.4 0.5 192.8 0.5ZM253.6 0.7Q246.1 0.7 239.9 -1.7Q233.7 -4.1 229.1 -8.6Q224.5 -13 222 -19Q219.4 -24.9 219.4 -32Q219.4 -39.2 222 -45.1Q224.5 -51.1 229.2 -55.5Q233.8 -60 240 -62.4Q246.2 -64.8 253.7 -64.8Q261.3 -64.8 267.7 -62.4Q274 -59.9 278.4 -54.9L272.7 -49.3Q268.8 -53.1 264.1 -54.9Q259.5 -56.7 254.1 -56.7Q248.6 -56.7 243.9 -54.9Q239.2 -53 235.8 -49.7Q232.3 -46.4 230.4 -41.9Q228.6 -37.4 228.6 -32Q228.6 -26.8 230.4 -22.3Q232.3 -17.8 235.8 -14.4Q239.2 -11.1 243.9 -9.2Q248.5 -7.4 254 -7.4Q259.1 -7.4 263.9 -9Q268.6 -10.6 272.6 -14.4L277.8 -7.4Q273.1 -3.4 266.7 -1.3Q260.3 0.7 253.6 0.7ZM277.8 -7.4 269 -8.6V-32.4H277.8ZM292.6 0V-48.5H301V-35.3L300.2 -38.6Q302.2 -43.7 306.9 -46.3Q311.7 -49 318.7 -49V-40.5Q318.1 -40.6 317.6 -40.6Q317.1 -40.6 316.7 -40.6Q309.6 -40.6 305.5 -36.4Q301.4 -32.1 301.4 -24.2V0ZM348.3 0.5Q341 0.5 335.3 -2.7Q329.7 -5.9 326.4 -11.5Q323.1 -17.1 323.1 -24.3Q323.1 -31.5 326.4 -37.1Q329.7 -42.7 335.3 -45.8Q341 -49 348.3 -49Q355.6 -49 361.3 -45.8Q367 -42.7 370.3 -37.1Q373.5 -31.6 373.5 -24.3Q373.5 -17 370.3 -11.4Q367 -5.9 361.3 -2.7Q355.6 0.5 348.3 0.5ZM348.3 -7.1Q353 -7.1 356.7 -9.2Q360.4 -11.4 362.5 -15.2Q364.6 -19.1 364.6 -24.3Q364.6 -29.5 362.5 -33.3Q360.4 -37.1 356.7 -39.2Q353 -41.3 348.3 -41.3Q343.7 -41.3 340 -39.2Q336.3 -37.1 334.1 -33.3Q331.9 -29.5 331.9 -24.3Q331.9 -19.1 334.1 -15.2Q336.3 -11.4 340 -9.2Q343.7 -7.1 348.3 -7.1ZM404.7 0.5Q398.4 0.5 393.7 -1.7Q389 -4 386.4 -8.7Q383.8 -13.5 383.8 -20.6V-48.5H392.6V-21.6Q392.6 -14.5 396 -10.9Q399.4 -7.3 405.7 -7.3Q410.2 -7.3 413.6 -9.2Q417 -11.1 418.8 -14.7Q420.7 -18.3 420.7 -23.4V-48.5H429.5V0H421.1V-13.1L422.5 -9.6Q420.1 -4.8 415.4 -2.1Q410.6 0.5 404.7 0.5ZM470.5 0.5Q464.5 0.5 459.5 -2.2Q454.5 -5 451.5 -10.5Q448.5 -16 448.5 -24.3Q448.5 -32.5 451.4 -38Q454.3 -43.5 459.3 -46.2Q464.3 -49 470.5 -49Q477.6 -49 483.1 -45.9Q488.6 -42.8 491.8 -37.2Q495 -31.7 495 -24.3Q495 -16.8 491.8 -11.3Q488.6 -5.7 483.1 -2.6Q477.6 0.5 470.5 0.5ZM444.8 17.8V-48.5H453.2V-35.4L452.6 -24.2L453.6 -12.9V17.8ZM469.8 -7.1Q474.4 -7.1 478.1 -9.2Q481.8 -11.4 484 -15.2Q486.2 -19.1 486.2 -24.3Q486.2 -29.5 484 -33.3Q481.8 -37.1 478.1 -39.2Q474.4 -41.3 469.8 -41.3Q465.2 -41.3 461.5 -39.2Q457.8 -37.1 455.6 -33.3Q453.5 -29.5 453.5 -24.3Q453.5 -19.1 455.6 -15.2Q457.8 -11.4 461.5 -9.2Q465.2 -7.1 469.8 -7.1Z" fill="#172A72"/></svg></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span><b>Menu</b></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="buy.html">Buy</a><a href="sell.html">Sell</a><a href="search.html">Search</a><a href="listings.html" aria-current="page">Listings</a><a href="areas.html">Areas</a><a href="about.html">About</a><a class="nav-cta" href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="phero">
+  <div class="phero-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 98" aria-hidden="true"><polygon points="0.00,34.00 50.00,0.00 98.16,32.75 66.32,54.40 51.62,44.40 67.79,33.40 50.00,21.30 0.00,55.30" fill="#fff"/><polygon points="0.00,79.50 33.68,56.60 48.38,66.60 32.21,77.60 50.00,89.70 100.00,55.70 100.00,98.00 0.00,98.00" fill="#fff"/></svg></div>
+  <div class="wrap">
+    <p class="eyebrow"><svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10"/></svg> Listings</p>
+    <h1>On the market now.</h1>
+    <p class="lead">Homes offered by HASS GROUP, plus a live search of every home on the MLS.</p>
   </div>
 </section>
 
-<section class="browse">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Browse by Market</div>
-      <h2>Southern California, Baja Mexico &amp; Italy</h2>
-      <p>Filter by region to see current conditions, then inquire for live listings.</p>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10"/></svg> For rent &middot; Meiners Oaks, Ojai Valley</p>
+      <h2 class="display h2">Garden Residence.</h2>
     </div>
-
-    <div class="filter-bar" id="filterBar">
-      <button class="filter-btn active" data-filter="all">All Regions</button>
-      <button class="filter-btn" data-filter="us">Southern California</button>
-      <button class="filter-btn" data-filter="intl">International</button>
-    </div>
-
-    <div class="listing-grid" id="listingGrid">
-      <div class="listing-card" data-region="us">
-        <div class="thumb" style="background-image:url('img/ventura.jpg')"><span class="thumb-tag">Southern California</span></div>
-        <div class="listing-body">
-          <h3>Ventura County</h3>
-          <div class="listing-stat">Median $870K · 1,500+ homes · 57 days on market</div>
-          <p>The competition has cooled, but fundamentals are strong. Strategic buyers are stepping in now, before the next price climb.</p>
-          <a class="inquire" href="#contact">Inquire about this market →</a>
-        </div>
+    <article class="listing">
+      <div class="listing-img">
+        <span class="tag">For rent</span>
+        <img src="rentals/img/garden-patio.jpg" width="1600" height="1066" alt="Covered garden patio with a porch swing at the Garden Residence in Meiners Oaks">
       </div>
-
-      <div class="listing-card" data-region="us">
-        <div class="thumb" style="background-image:url('img/santabarbara.jpg')"><span class="thumb-tag">Southern California</span></div>
-        <div class="listing-body">
-          <h3>Santa Barbara County</h3>
-          <div class="listing-stat">Median $2.9M · up 28% in one year</div>
-          <p>Inventory is growing, and serious buyers still pay above asking for the right property.</p>
-          <a class="inquire" href="#contact">Inquire about this market →</a>
+      <div class="listing-body">
+        <h3>113 N Alvarado St, Ojai</h3>
+        <p>Renovated ground-floor one-bedroom with its own fenced garden, a short walk from Farmer and the Cook. Quartz kitchen, washer and dryer, and a bathroom rebuilt in 2026.</p>
+        <ul class="chips"><li>1 bed</li><li>1 bath</li><li>About 700 sq ft</li><li>Private yard</li></ul>
+        <p class="price">$2,695 <small>/ month</small></p>
+        <div class="cta-row">
+          <a class="btn btn--red" href="rentals/113-n-alvarado.html">See the home</a>
+          <a class="btn btn--ghost" href="rentals/113-n-alvarado.html#tour">3D tour</a>
         </div>
+        <p class="fine">Offered by the owner, Andy Hass, a licensed California real estate agent (DRE# 01894430).</p>
       </div>
-
-      <div class="listing-card" data-region="us">
-        <div class="thumb" style="background-image:url('img/montecito-area.jpg')"><span class="thumb-tag">Southern California</span></div>
-        <div class="listing-body">
-          <h3>Montecito</h3>
-          <div class="listing-stat">Median near $10.85M · inventory up 20%</div>
-          <p>Buyers with capital are quietly gaining control as sellers adjust expectations.</p>
-          <a class="inquire" href="#contact">Inquire about this market →</a>
-        </div>
-      </div>
-
-      <div class="listing-card" data-region="us">
-        <div class="thumb" style="background-image:url('img/malibu.jpg')"><span class="thumb-tag">Southern California</span></div>
-        <div class="listing-body">
-          <h3>Malibu</h3>
-          <div class="listing-stat">Inventory rising</div>
-          <p>Top properties are still going fast. This is where vision meets velocity.</p>
-          <a class="inquire" href="#contact">Inquire about this market →</a>
-        </div>
-      </div>
-
-      <div class="listing-card" data-region="us">
-        <div class="thumb" style="background-image:url('img/calabasas.jpg')"><span class="thumb-tag">Southern California</span></div>
-        <div class="listing-body">
-          <h3>Calabasas</h3>
-          <div class="listing-stat">Up 7.2% to $4.9M</div>
-          <p>Gated exclusivity, celebrity appeal, and high sustainability demand keep it hot even as listings tighten.</p>
-          <a class="inquire" href="#contact">Inquire about this market →</a>
-        </div>
-      </div>
-
-      <div class="listing-card" data-region="us">
-        <div class="thumb" style="background-image:url('img/thousandoaks.jpg')"><span class="thumb-tag">Southern California</span></div>
-        <div class="listing-body">
-          <h3>Thousand Oaks &amp; Ojai</h3>
-          <div class="listing-stat">Inventory up</div>
-          <p>Buyers are pivoting here for value, privacy, and appreciation potential, before attention shifts inland.</p>
-          <a class="inquire" href="#contact">Inquire about this market →</a>
-        </div>
-      </div>
-
-      <div class="listing-card" data-region="intl">
-        <div class="thumb gradient-baja"><span class="tag">International</span></div>
-        <div class="listing-body">
-          <h3>Baja Mexico</h3>
-          <div class="listing-stat">Beachfront &amp; eco-friendly</div>
-          <p>Coastal investment opportunities built around beachfront access, sustainable development, and strong lifestyle ROI.</p>
-          <a class="inquire" href="international.html">See international investments →</a>
-        </div>
-      </div>
-
-      <div class="listing-card" data-region="intl">
-        <div class="thumb gradient-italy"><span class="tag">International</span></div>
-        <div class="listing-body">
-          <h3>Italy</h3>
-          <div class="listing-stat">Retirement homes &amp; eco-resorts</div>
-          <p>Properties for clients drawn to Italy's pace of life — from retirement homes to eco-resort and land opportunities.</p>
-          <a class="inquire" href="international.html">See international investments →</a>
-        </div>
-      </div>
-    </div>
+    </article>
   </div>
 </section>
 
-<section class="access">
-  <div class="container">
-    <div class="eyebrow">Off-Market Access</div>
-    <h2>Want to see what's actually available right now?</h2>
-    <p>Tell us your budget, timeline, and target area, and HASS GROUP will send you active and off-market opportunities that match — no sifting through public listings required.</p>
-    <a href="#contact" class="btn rust">Request Off-Market Access</a>
+<section class="sec band--indigo">
+  <div class="wrap cta-band">
+    <div>
+      <h2 class="display h2">Looking to buy?</h2>
+      <p class="lead" style="margin-top:14px">Search every active home on the MLS in Ventura and Santa Barbara counties.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--red" href="search.html">Search homes</a>
+      <a class="btn btn--ghost-light" href="contact.html">Talk to Andy</a>
+    </div>
   </div>
 </section>
-
-<section class="alerts">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Property Alerts</div>
-      <h2>Get notified when the right property comes up.</h2>
-      <p>Fill this out and we'll reach out directly as matching opportunities become available.</p>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="HASS GROUP home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 633 118" aria-hidden="true" focusable="false"><polygon points="0.00,34.00 50.00,0.00 98.16,32.75 66.32,54.40 51.62,44.40 67.79,33.40 50.00,21.30 0.00,55.30" fill="#fff"/><polygon points="0.00,79.50 33.68,56.60 48.38,66.60 32.21,77.60 50.00,89.70 100.00,55.70 100.00,98.00 0.00,98.00" fill="#fff"/><path transform="translate(132.5,98)" d="M55.6 0V-64.1H64.7V0ZM9.6 0V-64.1H18.8V0ZM17.9 -28.6V-36.5H56.4V-28.6ZM111.4 0V-10.3L110.9 -12.2V-29.7Q110.9 -35.3 107.6 -38.3Q104.4 -41.4 97.9 -41.4Q93.6 -41.4 89.5 -40Q85.3 -38.6 82.5 -36.2L78.8 -42.8Q82.6 -45.8 87.9 -47.4Q93.1 -49 98.9 -49Q108.9 -49 114.3 -44.1Q119.7 -39.3 119.7 -29.3V0ZM95.4 0.5Q90 0.5 85.9 -1.3Q81.9 -3.1 79.7 -6.4Q77.5 -9.6 77.5 -13.7Q77.5 -17.7 79.3 -20.9Q81.2 -24.1 85.5 -26Q89.7 -27.9 97 -27.9H112.4V-21.6H97.3Q90.7 -21.6 88.5 -19.4Q86.2 -17.2 86.2 -14.1Q86.2 -10.5 89 -8.4Q91.8 -6.2 96.9 -6.2Q101.8 -6.2 105.5 -8.4Q109.2 -10.6 110.9 -14.8L112.6 -8.8Q110.9 -4.5 106.5 -2Q102.1 0.5 95.4 0.5ZM148.4 0.5Q142.4 0.5 136.9 -1.1Q131.5 -2.7 128.4 -5.1L132 -12.1Q135.2 -10 139.7 -8.5Q144.3 -7.1 149.1 -7.1Q155.2 -7.1 157.9 -8.8Q160.6 -10.5 160.6 -13.6Q160.6 -15.9 159 -17.2Q157.3 -18.5 154.6 -19.1Q151.9 -19.8 148.6 -20.3Q145.3 -20.8 142 -21.6Q138.7 -22.3 136 -23.8Q133.2 -25.2 131.6 -27.7Q129.9 -30.2 129.9 -34.4Q129.9 -38.8 132.4 -42.1Q134.9 -45.4 139.4 -47.2Q144 -49 150.2 -49Q154.9 -49 159.8 -47.8Q164.7 -46.7 167.9 -44.6L164.1 -37.6Q160.8 -39.8 157.2 -40.7Q153.7 -41.5 150.1 -41.5Q144.3 -41.5 141.5 -39.6Q138.6 -37.7 138.6 -34.8Q138.6 -32.3 140.3 -31Q142 -29.7 144.7 -28.9Q147.4 -28.2 150.7 -27.7Q154 -27.2 157.3 -26.4Q160.6 -25.6 163.3 -24.3Q166 -22.9 167.7 -20.4Q169.4 -17.9 169.4 -13.8Q169.4 -9.4 166.8 -6.2Q164.3 -3 159.6 -1.2Q154.9 0.5 148.4 0.5ZM192.8 0.5Q186.8 0.5 181.4 -1.1Q175.9 -2.7 172.8 -5.1L176.5 -12.1Q179.6 -10 184.2 -8.5Q188.7 -7.1 193.5 -7.1Q199.6 -7.1 202.3 -8.8Q205 -10.5 205 -13.6Q205 -15.9 203.4 -17.2Q201.7 -18.5 199 -19.1Q196.3 -19.8 193 -20.3Q189.7 -20.8 186.4 -21.6Q183.1 -22.3 180.4 -23.8Q177.6 -25.2 176 -27.7Q174.4 -30.2 174.4 -34.4Q174.4 -38.8 176.8 -42.1Q179.3 -45.4 183.8 -47.2Q188.4 -49 194.6 -49Q199.4 -49 204.3 -47.8Q209.1 -46.7 212.3 -44.6L208.5 -37.6Q205.2 -39.8 201.6 -40.7Q198.1 -41.5 194.5 -41.5Q188.7 -41.5 185.9 -39.6Q183.1 -37.7 183.1 -34.8Q183.1 -32.3 184.7 -31Q186.4 -29.7 189.1 -28.9Q191.8 -28.2 195.1 -27.7Q198.4 -27.2 201.7 -26.4Q205 -25.6 207.7 -24.3Q210.4 -22.9 212.1 -20.4Q213.8 -17.9 213.8 -13.8Q213.8 -9.4 211.3 -6.2Q208.7 -3 204 -1.2Q199.4 0.5 192.8 0.5ZM253.6 0.7Q246.1 0.7 239.9 -1.7Q233.7 -4.1 229.1 -8.6Q224.5 -13 222 -19Q219.4 -24.9 219.4 -32Q219.4 -39.2 222 -45.1Q224.5 -51.1 229.2 -55.5Q233.8 -60 240 -62.4Q246.2 -64.8 253.7 -64.8Q261.3 -64.8 267.7 -62.4Q274 -59.9 278.4 -54.9L272.7 -49.3Q268.8 -53.1 264.1 -54.9Q259.5 -56.7 254.1 -56.7Q248.6 -56.7 243.9 -54.9Q239.2 -53 235.8 -49.7Q232.3 -46.4 230.4 -41.9Q228.6 -37.4 228.6 -32Q228.6 -26.8 230.4 -22.3Q232.3 -17.8 235.8 -14.4Q239.2 -11.1 243.9 -9.2Q248.5 -7.4 254 -7.4Q259.1 -7.4 263.9 -9Q268.6 -10.6 272.6 -14.4L277.8 -7.4Q273.1 -3.4 266.7 -1.3Q260.3 0.7 253.6 0.7ZM277.8 -7.4 269 -8.6V-32.4H277.8ZM292.6 0V-48.5H301V-35.3L300.2 -38.6Q302.2 -43.7 306.9 -46.3Q311.7 -49 318.7 -49V-40.5Q318.1 -40.6 317.6 -40.6Q317.1 -40.6 316.7 -40.6Q309.6 -40.6 305.5 -36.4Q301.4 -32.1 301.4 -24.2V0ZM348.3 0.5Q341 0.5 335.3 -2.7Q329.7 -5.9 326.4 -11.5Q323.1 -17.1 323.1 -24.3Q323.1 -31.5 326.4 -37.1Q329.7 -42.7 335.3 -45.8Q341 -49 348.3 -49Q355.6 -49 361.3 -45.8Q367 -42.7 370.3 -37.1Q373.5 -31.6 373.5 -24.3Q373.5 -17 370.3 -11.4Q367 -5.9 361.3 -2.7Q355.6 0.5 348.3 0.5ZM348.3 -7.1Q353 -7.1 356.7 -9.2Q360.4 -11.4 362.5 -15.2Q364.6 -19.1 364.6 -24.3Q364.6 -29.5 362.5 -33.3Q360.4 -37.1 356.7 -39.2Q353 -41.3 348.3 -41.3Q343.7 -41.3 340 -39.2Q336.3 -37.1 334.1 -33.3Q331.9 -29.5 331.9 -24.3Q331.9 -19.1 334.1 -15.2Q336.3 -11.4 340 -9.2Q343.7 -7.1 348.3 -7.1ZM404.7 0.5Q398.4 0.5 393.7 -1.7Q389 -4 386.4 -8.7Q383.8 -13.5 383.8 -20.6V-48.5H392.6V-21.6Q392.6 -14.5 396 -10.9Q399.4 -7.3 405.7 -7.3Q410.2 -7.3 413.6 -9.2Q417 -11.1 418.8 -14.7Q420.7 -18.3 420.7 -23.4V-48.5H429.5V0H421.1V-13.1L422.5 -9.6Q420.1 -4.8 415.4 -2.1Q410.6 0.5 404.7 0.5ZM470.5 0.5Q464.5 0.5 459.5 -2.2Q454.5 -5 451.5 -10.5Q448.5 -16 448.5 -24.3Q448.5 -32.5 451.4 -38Q454.3 -43.5 459.3 -46.2Q464.3 -49 470.5 -49Q477.6 -49 483.1 -45.9Q488.6 -42.8 491.8 -37.2Q495 -31.7 495 -24.3Q495 -16.8 491.8 -11.3Q488.6 -5.7 483.1 -2.6Q477.6 0.5 470.5 0.5ZM444.8 17.8V-48.5H453.2V-35.4L452.6 -24.2L453.6 -12.9V17.8ZM469.8 -7.1Q474.4 -7.1 478.1 -9.2Q481.8 -11.4 484 -15.2Q486.2 -19.1 486.2 -24.3Q486.2 -29.5 484 -33.3Q481.8 -37.1 478.1 -39.2Q474.4 -41.3 469.8 -41.3Q465.2 -41.3 461.5 -39.2Q457.8 -37.1 455.6 -33.3Q453.5 -29.5 453.5 -24.3Q453.5 -19.1 455.6 -15.2Q457.8 -11.4 461.5 -9.2Q465.2 -7.1 469.8 -7.1Z" fill="#fff"/></svg></a>
+      <p class="foot-tag">Real estate in Ventura and Santa Barbara counties.</p>
+      <p class="foot-lic"><b>Andy Hass</b> (Darrell Andre Hass), REALTOR&reg;<br>
+      DRE#&nbsp;01894430 &middot; LPT&nbsp;Realty, DRE#&nbsp;02248983</p>
     </div>
-    <form class="alert-form" id="alertForm">
-      <div class="alert-row">
-        <div>
-          <label for="af-name">Name</label>
-          <input type="text" id="af-name" required>
-        </div>
-        <div>
-          <label for="af-email">Email</label>
-          <input type="email" id="af-email" required>
-        </div>
-      </div>
-      <div class="alert-row">
-        <div>
-          <label for="af-region">Region of Interest</label>
-          <select id="af-region">
-            <option>Ventura County</option>
-            <option>Santa Barbara County</option>
-            <option>Montecito</option>
-            <option>Malibu</option>
-            <option>Calabasas</option>
-            <option>Thousand Oaks &amp; Ojai</option>
-            <option>Baja Mexico</option>
-            <option>Italy</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-        <div>
-          <label for="af-budget">Target Budget</label>
-          <input type="text" id="af-budget" placeholder="e.g. $1.5M–$2M">
-        </div>
-      </div>
-      <div class="alert-row">
-        <div class="full">
-          <label for="af-notes">What are you looking for?</label>
-          <input type="text" id="af-notes" placeholder="Beachfront, investment property, retirement home...">
-        </div>
-      </div>
-      <button type="submit" class="btn">Send My Alert Request</button>
-      <div class="alert-note">This opens an email to HASS GROUP with your details — we'll follow up personally.</div>
-    </form>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="container">
-    <div class="foot-actions">
-      <a class="foot-action" href="tel:18058880133">Call us ↗</a>
-      <a class="foot-action" href="mailto:hassgroupusa@gmail.com">Inquire Now ↗</a>
-      <a class="foot-action" href="mailto:hassgroupusa@gmail.com">Send a Message ↗</a>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="buy.html">Buy a home</a></li>
+        <li><a href="sell.html">Sell a home</a></li>
+        <li><a href="search.html">Search homes</a></li>
+        <li><a href="listings.html">Listings</a></li>
+        <li><a href="areas.html">Areas</a></li>
+        <li><a href="about.html">About Andy</a></li>
+      </ul>
     </div>
-    <div class="foot-grid">
-      <div>
-        <div class="foot-logo">Andre Hass Group</div>
-        <div class="foot-dre">Darrell Andre Hass, Licensed Real Estate Salesperson<br>DRE# 01894430 &middot; REALTOR&reg;<br>Brokerage: LPT Realty, DRE# 02248983<br>Equal Housing Opportunity</div>
-        <p>Licensed since 2012, Andre Hass Group helps buyers, sellers and investors across Ventura County, Ojai and Santa Barbara with local knowledge, clear communication and modern tools.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="listings.html">Listings</a></li>
-        <li><a href="search.html">AIQ Search</a></li>
-          <li><a href="international.html">International</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>&nbsp;</h4>
-        <ul>
-          <li><a href="#contact">Buy with HASS</a></li>
-          <li><a href="#contact">Sell with HASS</a></li>
-          <li><a href="index.html#team">Our Team</a></li>
-          <li><a href="#contact">Our Locations</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact Information</h4>
-        <ul>
-          <li>9452 Telephone Road Suite 210, Ventura CA 93004, United States</li>
-          <li><a href="mailto:hassgroupusa@gmail.com">hassgroupusa@gmail.com</a></li>
-          <li><a href="tel:18058880133">(805) 888-0133</a></li>
-        </ul>
-      </div>
+    <div>
+      <h2>More</h2>
+      <ul>
+        <li><a href="rentals/113-n-alvarado.html">Garden Residence for rent</a></li>
+        <li><a href="international.html">International</a></li>
+        <li><a href="ai.html">HASS GROUP AI</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
     </div>
-    <div class="bottom-bar">
-      <span>All Rights Reserved Andre Hass Group</span>
-      <span>&copy; 2026</span>
+    <div>
+      <h2>Contact</h2>
+      <ul class="foot-contact">
+        <li><span>Call or text</span><a href="tel:+18058880133">(805) 888-0133</a></li>
+        <li><span>Email</span><a href="mailto:hassgroupusa@gmail.com">hassgroupusa@gmail.com</a></li>
+        <li><span>Mail</span><address>9452 Telephone Rd, Suite 210<br>Ventura, CA 93004</address></li>
+      </ul>
     </div>
   </div>
+  <div class="wrap"><div class="foot-bottom">
+    <div class="eho"><svg viewBox="0 0 48 48" role="img" aria-label="Equal Housing Opportunity"><path fill-rule="evenodd" d="M24 3 2 18v6h5v19h34V24h5v-6L24 3Zm0 6.2L36 17.4V38H12V17.4L24 9.2ZM16 22h16v5H16v-5Zm0 8h16v5H16v-5Z"/></svg><span>Equal Housing Opportunity</span></div>
+    <nav class="foot-legal" aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="fair-housing.html">Fair Housing</a>
+      <a href="accessibility.html">Accessibility</a>
+      <a href="https://www2.dre.ca.gov/publicasp/pplinfo.asp?License_id=01894430" rel="noopener">Check this license at the DRE</a>
+    </nav>
+    <p class="foot-small">HASS GROUP is the team name of Andy Hass, a real estate salesperson licensed by the California Department of Real Estate (DRE# 01894430) with LPT Realty (DRE# 02248983). REALTOR&reg; is a registered mark of the National Association of REALTORS&reg;. Information on this site is believed reliable but is not guaranteed. &copy; 2026 HASS GROUP.</p>
+  </div></div>
 </footer>
-
-<script>
-  (function(){
-    var buttons = document.querySelectorAll('.filter-btn');
-    var cards = document.querySelectorAll('.listing-card');
-    buttons.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        buttons.forEach(function(b){ b.classList.remove('active'); });
-        btn.classList.add('active');
-        var f = btn.getAttribute('data-filter');
-        cards.forEach(function(card){
-          var region = card.getAttribute('data-region');
-          card.classList.toggle('hide', f !== 'all' && f !== region);
-        });
-      });
-    });
-
-    var form = document.getElementById('alertForm');
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      var name = document.getElementById('af-name').value;
-      var email = document.getElementById('af-email').value;
-      var region = document.getElementById('af-region').value;
-      var budget = document.getElementById('af-budget').value;
-      var notes = document.getElementById('af-notes').value;
-      var body = 'Name: ' + name + '\nEmail: ' + email + '\nRegion of interest: ' + region +
-                 '\nTarget budget: ' + budget + '\nLooking for: ' + notes;
-      var mailto = 'mailto:hassgroupusa@gmail.com?subject=' + encodeURIComponent('Property Alert Request — ' + region) +
-                   '&body=' + encodeURIComponent(body);
-      window.location.href = mailto;
-    });
-  })();
-</script>
-
+<script src="js/site.js" defer></script>
 </body>
 </html>

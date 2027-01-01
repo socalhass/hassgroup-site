@@ -1,0 +1,45 @@
+title: Contact Andy Hass | HASS GROUP
+description: Call or text (805) 888-0133, or send a note. HASS GROUP, real estate in Ventura and Santa Barbara counties. Andy Hass, DRE# 01894430.
+nav: contact.html
+---
+<section class="phero">
+  <div class="phero-mark">{{MARK}}</div>
+  <div class="wrap">
+    <p class="eyebrow">{{STAR}} Contact</p>
+    <h1>Talk to Andy.</h1>
+    <p class="lead">A question costs nothing. Call, text or send a note.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="display h2">The fast way.</h2>
+      <ul class="reach reach--dark">
+        <li><a href="tel:{{TEL}}">{{PHONE}} <small>Call</small></a></li>
+        <li><a href="sms:{{TEL}}">{{PHONE}} <small>Text</small></a></li>
+        <li><a href="mailto:{{EMAIL}}">{{EMAIL}} <small>Email</small></a></li>
+      </ul>
+      <p style="margin-top:28px"><strong>Mail</strong><br>HASS GROUP<br>9452 Telephone Rd, Suite 210<br>Ventura, CA 93004</p>
+      <p class="fine">Andy Hass, REALTOR&reg; &middot; DRE# {{DRE}}</p>
+    </div>
+    <form class="form" data-lead data-endpoint="{{ENDPOINT}}" data-subject="Website message for HASS GROUP">
+      <h3>Send Andy a note</h3>
+      <div class="row2">
+        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="c-topic">I want to</label>
+        <select id="c-topic" name="topic">
+          <option>Sell a home</option><option>Buy a home</option><option>Find out what my home could sell for</option><option>Rent the Garden Residence</option><option>Ask about Panama or international property</option><option>Ask about HASS GROUP AI</option><option>Ask a question</option>
+        </select>
+      </div>
+      <div class="field"><label for="c-msg">Message <i>(optional)</i></label><textarea id="c-msg" name="message" rows="5"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="c-web">Website</label><input id="c-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn--red" type="submit">Send to Andy</button>
+      <p class="form-status" role="status" hidden></p>
+      <p class="form-note">By sending this you agree that HASS GROUP may reply by phone, text or email. See our <a href="privacy.html">privacy policy</a>.</p>
+    </form>
+  </div>
+</section>
